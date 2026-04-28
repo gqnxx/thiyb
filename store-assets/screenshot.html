@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280, initial-scale=1">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 1280px;
+      height: 800px;
+      margin: 0;
+      overflow: hidden;
+      background: #e6eaeb;
+      color: #2f786d;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    .stage {
+      position: relative;
+      width: 1280px;
+      height: 800px;
+      padding: 46px 72px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.56), rgba(255,255,255,0.16)),
+        #e6eaeb;
+    }
+    .copy {
+      position: absolute;
+      top: 110px;
+      right: 108px;
+      width: 520px;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: rgba(47, 120, 109, 0.72);
+      font-size: 22px;
+      font-weight: 900;
+    }
+    h1 {
+      margin: 0 0 20px;
+      color: #2f786d;
+      font-size: 50px;
+      line-height: 1.12;
+    }
+    p {
+      margin: 0;
+      color: rgba(35, 86, 79, 0.82);
+      font-size: 24px;
+      line-height: 1.65;
+      font-weight: 800;
+    }
+    .mock {
+      position: absolute;
+      top: 30px;
+      left: 92px;
+      width: 412px;
+      height: 740px;
+      border: 1px solid rgba(47, 120, 109, 0.2);
+      border-radius: 26px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 26px 68px rgba(33, 70, 65, 0.22);
+    }
+    iframe {
+      width: 412px;
+      height: 740px;
+      border: 0;
+    }
+    .mark {
+      position: absolute;
+      right: 72px;
+      bottom: 112px;
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      background: #3f9f90;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 20px 44px rgba(38, 92, 84, 0.2);
+    }
+    .mark img {
+      width: 62px;
+      height: 62px;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="copy">
+      <p class="eyebrow">ذيب للتسجيل</p>
+      <h1>جهز جدولك قبل الزحمة</h1>
+      <p>واجهة عربية خفيفة تساعد الطالب يجهز CRN، وقت التسجيل، والخطة البديلة في مكان واحد.</p>
+    </section>
+    <section class="mock" aria-label="صورة واجهة الإضافة">
+      <iframe src="../popup.html" title="Thiyb popup"></iframe>
+    </section>
+    <div class="mark" aria-hidden="true"><img src="../icon.png" alt=""></div>
+  </main>
+</body>
+</html>

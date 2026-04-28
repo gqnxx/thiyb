@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Thiyb (ذيب) | LectureLock",
+  "version": "1.0.0",
+  "description": "Arabic-first helper for students to prepare course registration timing and fields.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "notifications",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

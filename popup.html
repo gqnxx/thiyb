@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="icon.png" alt="">
+        </div>
+        <div>
+          <p class="eyebrow">ذيب للتسجيل</p>
+          <h1>جهز جدولك بثقة</h1>
+        </div>
+      </div>
+      <div class="status-pill inactive" id="headerStatus">جاهز</div>
+    </header>
+
+    <section class="hero-card" aria-label="ملخص الخطة">
+      <div class="hero-main">
+        <div class="score-orb" id="readinessRing" aria-hidden="true">
+          <div>
+            <strong id="readinessText">٠٪</strong>
+            <span>جاهز</span>
+          </div>
+        </div>
+        <div class="command-copy">
+          <p class="eyebrow">ذيب يجهزها بهدوء</p>
+          <h2 id="nextStepText">ابدأ برقم الشعبة أو رمز المادة</h2>
+          <p id="planSummary">حط CRN أو رمز المادة، اختر وقت التسجيل، وخلي ذيب يتابع.</p>
+        </div>
+      </div>
+      <div class="quiet-strip" id="smartSignals" aria-live="polite"></div>
+      <div class="mini-status">
+        <div>
+          <span>البوابة</span>
+          <strong id="portalReadiness">لم يتم الفحص</strong>
+        </div>
+        <div>
+          <span>آخر نتيجة</span>
+          <strong id="resultSummary">لا توجد نتيجة</strong>
+        </div>
+        <div>
+          <span>آخر نقرة</span>
+          <strong id="lastLatency">ما بعد انقاس</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-stack" aria-label="خطة التسجيل">
+      <article class="mission-card welcome-card">
+        <div class="card-index">١</div>
+        <div class="card-body">
+          <div class="input-group">
+            <div class="label-row">
+              <label for="universitySearch">وين تدرس؟</label>
+              <span>اختياري</span>
+            </div>
+            <div class="university-picker">
+              <div class="university-search-shell">
+                <span class="search-glyph" aria-hidden="true"></span>
+                <input type="search" id="universitySearch" class="university-search" placeholder="اكتب اسم الجامعة أو اختصارها" autocomplete="off" spellcheck="false">
+              </div>
+              <select id="universityPreset" aria-label="اختر الجامعة من النتائج">
+                <option value="">لسه، بكمل من البوابة المفتوحة</option>
+              </select>
+            </div>
+            <p class="microcopy" id="universityHint">مو لازم تختار جامعتك الآن. إذا أنت داخل البوابة خلاص كمل.</p>
+          </div>
+
+          <div class="label-row">
+            <label for="courses">CRN / رمز المادة</label>
+            <span id="courseCount">٠ جاهزة</span>
+          </div>
+          <textarea id="courses" class="code-field" dir="ltr" rows="2" placeholder="10452 أو ١٠٤٥٢، CS101" autocomplete="off" spellcheck="false"></textarea>
+          <p class="microcopy">الأفضل رقم الشعبة CRN. لو جامعتك تستخدم رمز مادة، ذيب يقبله بعد.</p>
+          <div class="chips" id="courseChips" aria-live="polite"></div>
+
+          <button type="button" class="advanced-toggle soft-toggle" id="planToolsToggle" aria-expanded="false" aria-controls="planTools">
+            <span>احتياط إذا راحت عليك يا الذيب</span>
+            <span class="arrow" aria-hidden="true">⌄</span>
+          </button>
+          <div class="advanced-settings hidden" id="planTools">
+            <div class="input-group compact-group">
+              <div class="label-row">
+                <label for="priorityCourses">ضروري أولاً</label>
+                <span>اختياري</span>
+              </div>
+              <textarea id="priorityCourses" class="code-field" dir="ltr" rows="1" placeholder="الشعب اللي لازم تنضاف أولاً"></textarea>
+            </div>
+
+            <div class="input-group compact-group">
+              <div class="label-row">
+                <label for="backupCourses">خطة بديلة</label>
+                <span>إذا امتلأت الشعبة</span>
+              </div>
+              <textarea id="backupCourses" class="code-field" dir="ltr" rows="1" placeholder="بدائل CRN أو رموز مواد"></textarea>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="mission-card">
+        <div class="card-index">٢</div>
+        <div class="card-body">
+          <div class="label-row">
+            <label for="targetTime">متى يفتح التسجيل؟</label>
+            <span id="timeHint">اختر الوقت</span>
+          </div>
+          <input type="datetime-local" id="targetTime" class="code-field" dir="ltr">
+        </div>
+      </article>
+
+      <article class="mission-card">
+        <div class="card-index">٣</div>
+        <div class="card-body">
+          <button type="button" class="advanced-toggle" id="advancedToggle" aria-expanded="false" aria-controls="advancedSettings">
+            <span>لو ما اشتغل التسجيل</span>
+            <span class="arrow" aria-hidden="true">⌄</span>
+          </button>
+
+          <div class="advanced-settings hidden" id="advancedSettings">
+            <div class="tool-row">
+              <button type="button" class="ghost-btn" id="checkPortal">افحص البوابة</button>
+              <button type="button" class="ghost-btn" id="dryRun">اختبر بدون تسجيل</button>
+            </div>
+            <div class="input-group">
+              <label for="portalPreset">نوع البوابة</label>
+              <select id="portalPreset">
+                <option value="banner">Banner Classic / ODUS Plus</option>
+                <option value="banner9">Banner 9 / SSB</option>
+                <option value="edugate">Edugate / بوابة جامعية</option>
+                <option value="blackboard">Blackboard-linked / رابط من نظام التعلم</option>
+                <option value="custom">مخصص</option>
+              </select>
+              <p class="microcopy" id="portalPresetHint">مناسب للبوابات الكلاسيكية مثل Banner و ODUS Plus التي تستخدم CRN مباشر.</p>
+            </div>
+            <div class="input-group">
+              <label for="portalUrl">رابط البوابة إذا مو مفتوحة</label>
+              <input type="url" id="portalUrl" class="code-field" dir="ltr" placeholder="https://banner.university.edu/register" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="input-group">
+              <label for="inputSelector">خانة CRN أو رمز المادة</label>
+              <input type="text" id="inputSelector" class="code-field" dir="ltr" placeholder="input[name='CRN']" title="خانة إدخال CRN أو رمز المادة في صفحة التسجيل">
+            </div>
+            <div class="input-group">
+              <label for="submitSelector">زر التسجيل</label>
+              <input type="text" id="submitSelector" class="code-field" dir="ltr" placeholder="#submitBtn" title="زر التسجيل في صفحة الجامعة">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="mission-card lockprint-card">
+        <div class="card-index">٤</div>
+        <div class="card-body">
+          <div class="label-row">
+            <label>رمز الخطة</label>
+            <span>يتغير مع التعديل</span>
+          </div>
+          <div class="meter" aria-hidden="true">
+            <div id="readinessMeter"></div>
+          </div>
+          <div class="lockprint" id="lockprintValue" dir="ltr">PLAN-0000</div>
+        </div>
+      </article>
+    </section>
+
+    <div class="validation hidden" id="validationBox" role="alert"></div>
+
+    <section class="coach-card" aria-label="مرشد التسجيل">
+      <div class="coach-head">
+        <span>مرشد ذيب</span>
+        <strong id="coachTitle">خطوتك الجاية</strong>
+      </div>
+      <ul id="coachList"></ul>
+    </section>
+
+    <section class="control-card">
+      <div class="action-summary" id="actionSummary">أضف CRN وحدد وقت التسجيل</div>
+      <button class="primary-btn" id="startSniper">
+        <span class="btn-text" id="primaryActionText">خلي ذيب يتابع</span>
+      </button>
+      <button class="danger-btn hidden" id="stopSniper">
+        <span class="btn-text">وقف المتابعة</span>
+      </button>
+
+      <div class="status-line" id="statusBox">
+        <div>
+          <span class="status-label">الحالة</span>
+          <strong id="statusText" class="inactive">جاهز</strong>
+          <span id="waitJoke" class="wait-joke hidden">ذيب ماسك الطابور.</span>
+        </div>
+        <div id="countdown" class="hidden" dir="ltr">--:--:--</div>
+      </div>
+      <p class="release-note">ذيب يساعدك في التوقيت والتعبئة فقط. لا يحفظ كلمات مرورك ولا يضمن قبول الشعب.</p>
+    </section>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
